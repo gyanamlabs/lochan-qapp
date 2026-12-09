@@ -8,7 +8,7 @@ segment to reconcile.
 
 ```
 packages/<name>/
-├── mandi.json              # tier: "domain" — the package manifest
+├── mandi.yaml              # tier: mandi — the package manifest
 └── backend/<module>/       # your Python module
     ├── auto_wire/          # schemas + models the framework discovers
     ├── services/           # @tool / @on_event decorated services
@@ -20,7 +20,7 @@ packages/<name>/
 A Lochan package is **not** just a Python distribution. A bare
 `pip install` carries only what lives *inside* the Python module — it does
 **not** carry the sibling `data/embed-artifacts/*.npz`, the `frontend/`
-tree, or the root `mandi.json`. The unit that travels is the **whole
+tree, or the root `mandi.yaml`. The unit that travels is the **whole
 working tree**, which is why your package is authored here as ordinary
 files rather than assembled at build time.
 
