@@ -42,7 +42,7 @@ rotating `ENCRYPTION_KEY` makes anything already encrypted unreadable.
 
 ```
 packages/<name>/        your package — this is what you author
-  mandi.json            package manifest (name, tier, entry points)
+  mandi.yaml            package manifest (name, tier, entry points)
   backend/<module>/     your Python module
   data/embed-artifacts/ embedding artifacts, loaded relative to the module
 data/                   app-level data
@@ -54,7 +54,7 @@ compose.yml             pulls the framework images from ghcr.io
 **Why `packages/<name>/` is a real directory rather than a dependency:** a
 `pip install` delivers only the Python distribution. It does not carry the
 sibling `data/embed-artifacts/*.npz`, the `frontend/`, or the root
-`mandi.json` — and the embedding artifacts are loaded on a path relative to
+`mandi.yaml` — and the embedding artifacts are loaded on a path relative to
 your module, so chat and search do not work without them. The unit that
 travels is the working tree, so you clone it.
 
